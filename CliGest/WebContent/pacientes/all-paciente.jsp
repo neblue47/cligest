@@ -45,12 +45,12 @@
 					                                        <thead>
 					                                            <tr>
 					                                            	 
-					                                                <th class="center"> Nome </th>
+					                                                <th class="left"> Nome </th>
 					                                                <th class="center"> Genero </th>
 					                                                <th class="center"> Telefone </th>
-					                                                <th class="center"> Nascido </th>
-					                                                <th class="center"> Idade</th>
-					                                                <th class="center"> Sangue</th>
+					                                                <!-- <th class="center"> Nascido </th> -->
+					                                                <th class="center"> Idade</th> 
+					                                                <th class="center"> Opções </th>
 					                                                <th class="center"> Opções </th>
 					                                            </tr>
 					                                        </thead>
@@ -61,28 +61,24 @@
 																	<td> <b>${pc.nome }</b></td>
 																	<td class="center">${pc.nomegenero }</td>
 																	<td class="center"> ${pc.telefone }  </td>
-																	<td class="center"><fmt:formatDate value="${pc.dataNasc.time}" pattern="dd/MM/yyyy"/></td>
-																	<td class="center">${pc.idade}</td>
-																	<td class="center">${pc.sanguineo }</td>
+																	<%-- <td class="center"><fmt:formatDate value="${pc.dataNasc.time}" pattern="dd/MM/yyyy"/></td> --%>
+																	<td class="center">${pc.idade}</td> 
 																	<td  class="center">
-																	<div class="btn-group">
-				                                                        <button class="btn btn-xs btn-info dropdown-toggle no-margin" type="button" data-toggle="dropdown" aria-expanded="false"> Acções
-				                                                            <i class="fa fa-angle-down"></i>
-				                                                        </button>
-				                                                        <ul class="dropdown-menu" role="menu">
-				                                                        	<li>
-				                                                                <a href="navegacaoag?mods=ag&pag=editpac&codp=${pc.FK_paciente }"  ><i class=" fa fa-pencil "></i> Editar </a>
-				                                                            </li>
-				                                                            <li>
-				                                                                <a href="navegacaoag?mods=ag&pag=novoagencon&codp=${pc.FK_paciente }"><i class="fa fa-stethoscope"></i> Consulta </a>
-				                                                            </li>
-				                                                            
-				                                                            <li>
-				                                                                <a href="javascript:;"><i class="fa fa-trash-o"></i> Eliminar </a>
-				                                                            </li>
-				                                                        </ul>
-				                                                    </div>
+																	 
+																	 
+				                                                         
 																	</td>
+																	<td class="center">
+																		<a href="navegacaoag?mods=ag&pag=novoagencon&codp=${pc.FK_paciente }" class="btn btn-warning btn-xs" title="Agendar">
+																			<i class="fa fa-calendar"></i>
+																		</a>
+																		<a href="navegacaoag?mods=ag&pag=editpac&codp=${pc.FK_paciente }" class="btn btn-primary btn-xs" title="Editar">
+																			<i class="fa fa-pencil"></i>
+																		</a>
+																		<a href="javascript:;" class="btn btn-danger btn-xs" title="Excluir">
+																			<i class="fa fa-trash-o"></i>
+																		</a>
+													 
 																</tr>
 					                                        </c:forEach>
 																

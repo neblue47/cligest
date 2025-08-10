@@ -33,11 +33,21 @@ public class Formatando {
 		String sHora = hformatador.format(data);
 		return sHora;
 	}
+	public String getHoraMais30Minutos() {
+
+		Date data = new Date();
+		data.setMinutes(30);
+		SimpleDateFormat hformatador = new SimpleDateFormat("HH:mm:ss");
+
+		String sHora = hformatador.format(data);
+		return sHora;
+	}
 	public final String getHora()
 	{
 		Calendar c = Calendar.getInstance(); 
 		//c.set(Calendar.YEAR, Calendar.MONTH, Calendar.DAY_OF_MONTH); 
 		Date data = c.getTime(); 
+		
 		DateFormat dtHora = DateFormat.getDateTimeInstance(); 
 		return (dtHora.format(data));
 	}

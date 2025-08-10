@@ -57,6 +57,9 @@
 													</ul>
 				                                </li>
 			                                    <li class="nav-item  ">
+				                                    <a href="navegacao?mods=ad&pag=catg" class="nav-link nav-toggle"> <span class="title">Catalogadores</span></a>
+			                                    </li>
+			                                    <li class="nav-item  ">
 				                                    <a href="navegacao?mods=ad&pag=doc" class="nav-link nav-toggle"> <span class="title">Medicos</span></a>
 			                                    </li>
 	                            		</ul>

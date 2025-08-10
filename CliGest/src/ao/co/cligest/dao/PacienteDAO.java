@@ -57,7 +57,7 @@ public class PacienteDAO {
 			con = Conexao.getConexao();
 			PreparedStatement preparador = con.prepareStatement(sql);
 			ResultSet rs = preparador.executeQuery();
-			if(rs.last())
+			if(rs.next())
 				fun = rs.getInt("num");
 			    fun++;
 			
@@ -2349,22 +2349,17 @@ public List<Paciente> buscarpacientePlano()
    	
 	public void modificarcidadao(Paciente pc) {
 
-		String sql = "UPDATE TBLCIDADAO SET nome=?," + "nome_meio=?," + "ultimo_nome=?," + "data_nascimento=?,"
-				+ "fk_estadocivil=?," + "fk_genero=?," + "fk_pais=?," + "fk_tipo_documento=?," + "numero_documento=? "
-				+ "WHERE  fk_entidade=?";
+		String sql = "UPDATE TBLCIDADAO SET nome=?," + "data_nascimento=?,"
+				+  " fk_genero=?," +  "numero_documento=? "
+				+ " WHERE  fk_entidade=?";
 		try {
 			con = Conexao.getConexao();
 			PreparedStatement cid = con.prepareStatement(sql);
-			cid.setString(1, pc.getNome());
-			cid.setString(2, pc.getNomem());
-			cid.setString(3, pc.getApelido());
-			cid.setDate(4, new Date(pc.getDataNasc().getTimeInMillis()));
-			cid.setInt(5, pc.getEst_civil());
-			cid.setInt(6, pc.getGenero());
-			cid.setInt(7, pc.getPais());
-			cid.setInt(8, pc.getTipo_doc());
-			cid.setString(9, pc.getNumero_doc());
-			cid.setInt(10, pc.getId_entidade());
+			cid.setString(1, pc.getNome()); 
+			cid.setDate(2, new Date(pc.getDataNasc().getTimeInMillis())); 
+			cid.setInt(3, pc.getGenero()); 
+			cid.setString(4, pc.getNumero_doc());
+			cid.setInt(5, pc.getId_entidade());
 			cid.execute();
 			cid.close();
 			System.out.println("Alteracao efectuada com sucesso...TBLCIDADAO");
@@ -3284,6 +3279,8 @@ public List<Paciente> buscarpacientePlano()
 	        		Calendar data = Calendar.getInstance();
 	        		data.setTime(rs.getDate("data_nascimento"));
 	        		perfil.setDataNasc(data);
+	        		data.setTime(ft.data_registo());
+	        		perfil.setData_registo(data);
 	        		perfil.setIdade(rs.getDate("data_nascimento"));
 	        		}
 	        	}catch(SQLException er){
@@ -3451,13 +3448,13 @@ public List<Paciente> buscarpacientePlano()
 			{
 				 
 				modificarcidadao(p);
-				modificarpaciente(p);
-				modificarnaturalidade(p);
+				//modificarpaciente(p);
+				//modificarnaturalidade(p);
 				modificarfone(p);
 				modificarendereco(p);
-				modificaremail(p);
-				inforClinico(p);
-				novoArquivo(p);
+				//modificaremail(p);
+				//inforClinico(p);
+				//novoArquivo(p);
 				System.out.println("FEITO OK");
 			}
 			 

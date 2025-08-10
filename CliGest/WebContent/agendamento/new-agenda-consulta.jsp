@@ -30,9 +30,10 @@
                                                 <label class="control-label col-md-3">Nome do Paciente
                                                     <span class="required"> * </span>
                                                 </label>
-                                                <div class="col-md-5">
-                                                    <input type="text" name="primeironome" data-required="1"  class="form-control input-height" value="${pac.nome } ${pac.apelido }" readonly="readonly" />
-                                                    <input type="hidden" name="pac" value="${pac.FK_paciente}" readonly="readonly" /> 
+                                                <div class="col-md-5"> 
+                                                	<input type="text" name="primeironome" data-required="1"  class="form-control input-height" value="${pac.nome } ${pac.apelido }" readonly="readonly" />
+                                                    <input type="hidden" name="pac" value="${pac.FK_paciente}" readonly="readonly" />
+                                                    <input type="hidden" name="pacFone" value="${pac.telefone}" readonly="readonly" />  
                                                     <input type="hidden" name="usuario" value="${usuario}" readonly="readonly" /> 
                                                 </div>
                                             </div>
@@ -42,43 +43,9 @@
                                                 </label>
                                                 <div class="col-md-5">
                                                     <div class="input-group date form_date " data-date="" data-date-format="dd/MM/yyyy" data-link-field="dtp_input2" data-link-format="dd/MM/yyyy" >
-                                                	<input class="form-control input-height" size="10" placeholder="data da consulta" type="date" value="" name="dtConsulta" id="dtConsulta">
+                                                	<input class="form-control input-height" size="10" placeholder="data da consulta" type="date" value="<fmt:formatDate value="${pac.data_registo.time}" pattern="yyyy-MM-dd" />" name="dtConsulta" id="dtConsulta">
                                                 	 
                                             		</div>
-                                                </div>
-                                            </div>
-                                           <div class="form-group row">
-                                            <label class="control-label col-md-3">
-                                            			A partir de
-                                            			<span class="required"> * </span>
-                                            </label>
-                                            
-                                            <div class="col-md-5">
-	                                            	<div class=" ">
-		                                                <input class="form-control input-height" type="time"   id="example-time-input" name="hrConsulta">
-		                                            </div>
-		                                              
-                                            </div>
-                                        </div>
-                                             
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Contacto
-                                                    
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input name="number" type="text" placeholder="numero para contacto" class="form-control input-height" size="9" /> </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Doutor
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <select class="form-control input-height" name="doutor" required="required">
-                                                    <option value="">Selecione...</option>
-                                                    <c:forEach var="dc" items="${lsDoutores }">
-                                                    	<option value="${dc.FK_entidade }">Dr. ${dc.nome } ${dc.apelido }</option>
-                                                    </c:forEach>
-                                                    </select>
                                                 </div>
                                             </div>
                                             <div class="form-group row">
@@ -93,14 +60,22 @@
                                                     	</c:forEach>
                                                     </select>
                                                 </div>
+                                            </div> 
+                                            <div class="form-group row">
+                                                <label class="control-label col-md-3">Doutor
+                                                    <span class="required"> * </span>
+                                                </label>
+                                                <div class="col-md-5">
+                                                    <select class="form-control input-height" name="doutor" required="required">
+                                                    <option value="">Selecione...</option>
+                                                    <c:forEach var="dc" items="${lsDoutores }">
+                                                    	<option value="${dc.FK_entidade }">  ${dc.nome } ${dc.apelido }</option>
+                                                    </c:forEach>
+                                                    </select>
+                                                </div>
                                             </div>
-											<div class="form-group row">
-												<label class="control-label col-md-3">Note 
-												</label>
-												<div class="col-md-5">
-													<textarea name="notas" class="form-control" placeholder=" notas sobre estado do paciente " rows="5"></textarea>
-												</div>
-											</div>
+                                            
+											 
 										</div>
                                         <div class="form-actions">
                                             <div class="row">

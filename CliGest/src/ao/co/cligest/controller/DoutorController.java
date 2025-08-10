@@ -77,16 +77,20 @@ public class DoutorController extends HttpServlet {
 				{
 					// Pegar os Dados no formulario que estejam no Input[text]
 					int a = 0;
-					String primeironome = itm.get(0).getString("UTF-8");
-					String ultimonome   = itm.get(1).getString("UTF-8");
-					String dtNascido	= ft.dataToPadrao(itm.get(2).getString("UTF-8"));
-					int genero 			= Integer.parseInt(itm.get(3).getString("UTF-8"));
-					int estadocvl 		= Integer.parseInt(itm.get(4).getString("UTF-8"));
-					String num_doc 		= itm.get(5).getString("UTF-8");
-					int especia  		= Integer.parseInt(itm.get(6).getString("UTF-8"));
+					String primeironome = itm.get(0).getString("UTF-8"); 
+					String dtNascido	= ft.dataToPadrao(itm.get(1).getString("UTF-8"));
+					int genero 			= Integer.parseInt(itm.get(2).getString("UTF-8"));
+					int estadocvl 		= Integer.parseInt(itm.get(3).getString("UTF-8"));
+					String num_doc 		= itm.get(4).getString("UTF-8");								
+					
+					int especia  		= Integer.parseInt(itm.get(5).getString("UTF-8"));
+					String num_ordem		= itm.get(6).getString("UTF-8");
 					long contacto 		= Long.parseLong(itm.get(7).getString("UTF-8"));
 					int grupo  		= Integer.parseInt(itm.get(8).getString("UTF-8"));
 					String morada 	= itm.get(9).getString("UTF-8");
+
+					// Criando objeto usuario
+					String ultimonome = primeironome.split(" ")[1];
 					String nomeUS = primeironome.split(" ")[0].toLowerCase().trim() + "."+ultimonome.toLowerCase().trim();
 					String senha = primeironome.toLowerCase().substring(0,1)+ultimonome.toLowerCase().substring(0,1)+ "123456";
 	
@@ -112,19 +116,19 @@ public class DoutorController extends HttpServlet {
 					fn.setEndereco(morada);
 					fn.setProfissao(6);
 					fn.setNum_doc(num_doc);
-					fn.setFuncao(1);
+					fn.setFuncao(6);
 					fn.setEspecialidade(especia);
 					fn.setNomeArq(arquivo);
 					fn.setArquivo(1);
 					fn.setNum_ss(numFun);
-					fn.setNif(numFun);
+					fn.setNif(num_doc);
 					fn.setNum_fun(numFun);
-					fn.setNumOrdem(numFun);
+					fn.setNumOrdem(num_ordem);
 					fn.setSalario(0);
 					fn.setPais(1);
 					fn.setProvincia(1);
 					
-					fn.setFk_grupo(especia);
+					fn.setFk_grupo(4);
 					fn.setSenha(senha);
 					fn.setNome_us(nomeUS);
 				}

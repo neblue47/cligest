@@ -1028,7 +1028,7 @@ public class FacturacaoDAO {
 		public void inserir_faturaconsulta  (Facturacao fun)
 		{
 			 
-		    String sql = "INSERT INTO tblfacturaconsulta (FK_factura,total_pago,FK_serv_consulta,FK_paciente,FK_consulta_confirmada) VALUES (?,?,?,?,?)";
+		    String sql = "INSERT INTO tblfacturaconsulta (FK_factura,total_pago,FK_serv_consulta,FK_paciente,FK_consulta_confirmada,preco) VALUES (?,?,?,?,?,?)";
 		    try {
 
 		    	 con = Conexao.getConexao();
@@ -1038,6 +1038,7 @@ public class FacturacaoDAO {
 				 cid.setInt(3, fun.getFK_servico());
 				 cid.setInt(4, fun.getFK_paciente());
 				 cid.setInt(5, fun.getFK_confirmacao_do_agendamento());
+				 cid.setDouble(6, fun.getPreco());
 				 cid.execute();
 				 cid.close();
 				 con.close();

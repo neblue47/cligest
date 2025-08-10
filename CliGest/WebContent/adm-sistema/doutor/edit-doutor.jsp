@@ -21,72 +21,43 @@
                         <div class="col-md-12 col-sm-12">
                             <div class="card card-box">
                                 <div class="card-head">
-                                    <header>Dados do Doutor</header>
-                                      
-				                         
+                                    <header>Dados do Doutor</header>  
                                 </div>
                                 <div class="card-body" id="bar-parent">
-                                    <form action="#" id="form_sample_1" class="form-horizontal" method="post">
+                                     <form action="DoutorEditController" id="form_sample_1" class="form-horizontal" method="post" enctype="multipart/form-data">
+                                       
                                         <div class="form-body">
                                         <div class="form-group row">
-                                                <label class="control-label col-md-3">Primeiro Nome
+                                                <label class="control-label col-md-3">Nome  
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
-                                                    <input type="text" name="primeiroNome" data-required="1" placeholder="digite o primeiro nome" class="form-control input-height" /> </div>
+                                                    <input type="text" name="primeiroNome" value="${docFun.nome }" data-required="1" placeholder="digite o primeiro e ultimo nome" class="form-control input-height" /> 
+                                                 </div>
                                             </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Ultimo Nome
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input type="text" name="ultimoNome" data-required="1" placeholder="digite o ultimo nome" class="form-control input-height" /> </div>
-                                            </div>
+                                             
                                             <div class="form-group row">
                                                 <label class="control-label col-md-3">Data de Nascimento
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
                                                     <div class="input-group date form_date " data-date="" data-date-format="dd/MM/yyyy" data-link-field="dtp_input2" data-link-format="dd/MM/yyyy">
-		                                                <input class="form-control input-height" size="16" placeholder="data de nascimento" type="text" value="">&nbsp;
-		                                                <span class="input-group-addon"><span class="fa fa-calendar"></span></span>
+		                                                <input name="dtNascido" class="form-control input-height" size="16" placeholder="data de nascimento" type="date" value="<fmt:formatDate value="${docFun.dataNasc.time}" pattern="yyyy-MM-dd" />">&nbsp;
 	                                            	</div>
-	                                            	<input type="hidden" id="dtp_input2" value="" />
 	                                            </div>
                                             </div>
+                                             
+                                            <input name="genero" value="0" type="hidden" /> 
+                                            <input name="estadoCvl" value="1" type="hidden" />                                              
                                             <div class="form-group row">
-                                                <label class="control-label col-md-3">Genero
+                                                <label class="control-label col-md-3">Nr. Documento
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
-                                                    <select class="form-control input-height" name="genero">
-                                                        <option value="">Selecione...</option>
-                                                        <option value="1">Masculino</option>
-                                                        <option value="2">Feminino</option>
-                                                    </select>
+                                                    <input name="numDocumento" type="text" value="${docFun.num_doc }" placeholder="numero do documento" class="form-control input-height" /> 
                                                 </div>
                                             </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Estado Civil 
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <select class="form-control input-height" name="estadoCvl">
-                                                        <option value="">Selecione...</option>
-                                                        <option value="1">Solterio (a)</option>
-                                                        <option value="2">Divorciado (a)</option>
-                                                        <option value="3">Casado (a)</option>
-                                                        <option value="4">Uniao de Facto</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Titulo
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input type="text" name="designation" data-required="1" placeholder="titulo" class="form-control input-height" /> </div>
-                                            </div>
+                                             
                                             <div class="form-group row">
                                                 <label class="control-label col-md-3">Especialidade
                                                     <span class="required"> * </span>
@@ -94,63 +65,40 @@
                                                 <div class="col-md-5">
                                                     <select class="form-control input-height" name="especialidade">
                                                         <option value="">Selecione...</option>
-                                                        <option value="Category 1">Neurology</option>
-                                                        <option value="Category 2">Orthopedics</option>
-                                                        <option value="Category 3">Gynaecology</option>
-                                                        <option value="Category 3">Microbiology</option>
-                                                        <option value="Category 3">Radiotherapy</option>
-                                                        <option value="Category 3">Pharmacy</option>
+                                                        <c:forEach items="${lsEspm}" var="at">
+                                                         <option value="${at.especialidade }" <c:if test="${docFun.especialidade == at.especialidade}"> selected</c:if>>${at.nomeEsp }</option>
+                                                        </c:forEach>
                                                     </select>
                                                 </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Contacto
+                                             </div>
+                                             <div class="form-group row">
+                                                <label class="control-label col-md-3">Nr. Ordem
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
-                                                    <input name="contacto" type="text" placeholder="numero para contacto" class="form-control input-height" /> </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Senha
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input type="password" name="pswd" data-required="1" placeholder="digita senha" class="form-control input-height" autocomplete="off"/> </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Confirma Senha
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input type="text" name="cnfmPwd" data-required="1" placeholder="confirma senha" class="form-control input-height" autocomplete="off"/> </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Email
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <div class="input-group">
-                                                        
-                                                        <input type="text" class="form-control input-height" name="email" placeholder="endereco electronico"> </div>
+                                                    <input name="numOrdem" type="text" value="${docFun.numOrdem }" placeholder="numero de ordem" class="form-control input-height" /> 
                                                 </div>
                                             </div>
+                                            <div class="form-group row">
+                                                <label class="control-label col-md-3">Telefone
+                                                    <span class="required"> * </span>
+                                                </label>
+                                                <div class="col-md-5">
+                                                    <input name="contacto" type="text" value="${docFun.telefone }" placeholder="numero para contacto" class="form-control input-height" /> </div>
+                                            </div>
+                                            <input name="grupo" value="0" type="hidden" /> 
+                                             
                                              <div class="form-group row">
                                                 <label class="control-label col-md-3">Morada
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
-                                                    <textarea name="address" placeholder=" morada" class="form-control-textarea" rows="5" ></textarea>
+                                                    <textarea name="address" placeholder=" morada" class="form-control" rows="3" >${docFun.endereco }</textarea>
                                                 </div>
                                             </div>
-                                            
+                                            <input name="coddoc" value="${docFun.FK_entidade }" type="hidden" /> 
                                             <div class="form-group row">
-												<label class="control-label col-md-3">Outros 
-												</label>
-												<div class="col-md-5">
-													<textarea name="address" class="form-control-textarea" placeholder="Education" rows="5"></textarea>
-												</div>
-											</div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Upload Foto
+                                                <label class="control-label col-md-3">Foto
                                                 </label>
                                                 <div class="compose-editor">
                                                   <input type="file" class="default" multiple>

@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta content="width=device-width, initial-scale=1" name="viewport" />
   
-    <title>CLI-GEST | Sistema Integrado de Gestão Clinicas</title>
+    <title>CLIGEST | Sistema Integrado de Gestão Clinicas</title>
     <meta name="author" content="KIQUIM IMMANENT"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <link rel="stylesheet" href="theme/css-login/bootstrap.min.css"/>

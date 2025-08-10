@@ -3,7 +3,7 @@
 <!-- start page content -->
             <div class="page-content-wrapper">
                 <div class="page-content">
-                 <jsp:include page="../../shared/mensagem-doc.jsp" />	
+                 <jsp:include page="../../shared/mensagem-cat.jsp" />	
                     <div class="page-bar">
                         <div class="page-title-breadcrumb">
                             <div class=" pull-left">
@@ -64,7 +64,7 @@
 																		<a href="#" class="btn btn-warning btn-xs">
 																				<i class="fa fa-calendar"></i>
 																		</a>
-																		<a href="navegacao?mods=ad&pag=editdoc" class="btn btn-primary btn-xs">
+																		<a href="navegacao?mods=ad&pag=editdoc&coddoc=${at.FK_entidade }" class="btn btn-primary btn-xs">
 																			<i class="fa fa-pencil"></i>
 																		</a>
 																		<button class="btn btn-danger btn-xs">

@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.6.0.final using JasperReports Library version 6.6.0  -->
+<!-- Created with Jaspersoft Studio version 6.21.2.final using JasperReports Library version 6.21.2-8434a0bd7c3bbc37cbf916f2968d35e4b165821a  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="consultasconfirmadasA5" language="groovy" pageWidth="421" pageHeight="595" columnWidth="381" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="12fce5e9-6188-4d6b-8d9c-8f610101c4c2">
 	<property name="ireport.zoom" value="1.5"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="98"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Conexao"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<parameter name="logoImage" class="java.lang.String"/>
 	<parameter name="idConsConfirmada" class="java.lang.Integer">
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
@@ -15,105 +17,201 @@ CROSS JOIN vwdetalhesdainstituicao
 where id_consulta_confirmada = $P{idConsConfirmada}]]>
 	</queryString>
 	<field name="id_consulta_confirmada" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id_consulta_confirmada"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_consulta_confirmada"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="n_c_paciente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="n_c_paciente"/>
+		<property name="com.jaspersoft.studio.field.label" value="n_c_paciente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="numero_processo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="numero_processo"/>
+		<property name="com.jaspersoft.studio.field.label" value="numero_processo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="data_nascimento" class="java.sql.Date">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="idade" class="java.lang.Long">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="telefone" class="java.lang.Long">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="endereco" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="servico" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="NomeCompleto" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="n_c_funcionario" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="numero_da_consulta" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="hora_do_agendamento" class="java.sql.Time">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="data_do_agendamento" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="data_nascimento"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_nascimento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="FK_fornecedor" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="FK_fornecedor"/>
+		<property name="com.jaspersoft.studio.field.label" value="FK_fornecedor"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="empresa" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="FK_cont_forn" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="empresa"/>
+		<property name="com.jaspersoft.studio.field.label" value="empresa"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="nome_do_plano" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nome_do_plano"/>
+		<property name="com.jaspersoft.studio.field.label" value="nome_do_plano"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="idade" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="idade"/>
+		<property name="com.jaspersoft.studio.field.label" value="idade"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="telefone" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="telefone"/>
+		<property name="com.jaspersoft.studio.field.label" value="telefone"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="endereco" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="endereco"/>
+		<property name="com.jaspersoft.studio.field.label" value="endereco"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="servico" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="servico"/>
+		<property name="com.jaspersoft.studio.field.label" value="servico"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="NomeCompleto" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="NomeCompleto"/>
+		<property name="com.jaspersoft.studio.field.label" value="NomeCompleto"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="n_c_funcionario" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="n_c_funcionario"/>
+		<property name="com.jaspersoft.studio.field.label" value="n_c_funcionario"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numero_da_consulta" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="numero_da_consulta"/>
+		<property name="com.jaspersoft.studio.field.label" value="numero_da_consulta"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="hora_do_agendamento" class="java.sql.Time">
+		<property name="com.jaspersoft.studio.field.name" value="hora_do_agendamento"/>
+		<property name="com.jaspersoft.studio.field.label" value="hora_do_agendamento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="data_do_agendamento" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="data_do_agendamento"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_do_agendamento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vwrelatorioconsultaconfirmada"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="nome_registo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nome_registo"/>
+		<property name="com.jaspersoft.studio.field.label" value="nome_registo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="nome_comercial" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nome_comercial"/>
+		<property name="com.jaspersoft.studio.field.label" value="nome_comercial"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="pais" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="pais"/>
+		<property name="com.jaspersoft.studio.field.label" value="pais"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblpais"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="provincia" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="provincia"/>
+		<property name="com.jaspersoft.studio.field.label" value="provincia"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblprovincia"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="municipio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="municipio"/>
+		<property name="com.jaspersoft.studio.field.label" value="municipio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblmunicipio"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="distrito" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="distrito"/>
+		<property name="com.jaspersoft.studio.field.label" value="distrito"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tbldistrito"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="bairro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="bairro"/>
+		<property name="com.jaspersoft.studio.field.label" value="bairro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="rua" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="rua"/>
+		<property name="com.jaspersoft.studio.field.label" value="rua"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="tel1" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="tel1"/>
+		<property name="com.jaspersoft.studio.field.label" value="tel1"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tbltelefoneinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="tel2" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="tel2"/>
+		<property name="com.jaspersoft.studio.field.label" value="tel2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tbltelefoneinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="site" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="site"/>
+		<property name="com.jaspersoft.studio.field.label" value="site"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="email" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="email"/>
+		<property name="com.jaspersoft.studio.field.label" value="email"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="numero_registo" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="numero_registo"/>
+		<property name="com.jaspersoft.studio.field.label" value="numero_registo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
-	<field name="nif" class="java.lang.String">
+	<field name="nif" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="nif"/>
+		<property name="com.jaspersoft.studio.field.label" value="nif"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="data_fundacao" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="data_fundacao"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_fundacao"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="slogan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="slogan"/>
+		<property name="com.jaspersoft.studio.field.label" value="slogan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="logo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="logo"/>
+		<property name="com.jaspersoft.studio.field.label" value="logo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tblinstituicao"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<background>
@@ -325,13 +423,6 @@ where id_consulta_confirmada = $P{idConsConfirmada}]]>
 			<line>
 				<reportElement x="11" y="1" width="360" height="1" forecolor="#999999" uuid="9c6b380b-fda2-4765-96d2-9f9a1f3f8f85"/>
 			</line>
-			<staticText>
-				<reportElement x="11" y="42" width="202" height="12" uuid="259cef8c-0d00-4638-ba62-61111fef5086"/>
-				<textElement>
-					<font fontName="SansSerif" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Desenvolvido por: www.angotech.co.ao]]></text>
-			</staticText>
 			<staticText>
 				<reportElement x="11" y="15" width="26" height="12" uuid="934f144c-b73d-4c7c-9850-5c2c8cebe11f"/>
 				<textElement verticalAlignment="Middle">

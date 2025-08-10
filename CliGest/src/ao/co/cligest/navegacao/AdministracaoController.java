@@ -65,6 +65,8 @@ public class AdministracaoController extends HttpServlet {
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=novodoc");
 				saida.forward(request, response);
 			}
+			
+			
 			if (tela != null && (tela.equals("agenddoc"))) {
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=agenddoc");
 				saida.forward(request, response);
@@ -78,6 +80,15 @@ public class AdministracaoController extends HttpServlet {
 				saida.forward(request, response);
 			}
 			if (tela != null && (tela.equals("editdoc"))) {
+				String coddoc = request.getParameter("coddoc");
+				Funcionario docFun = _funcionarioDAO.GetDoutorById(coddoc);
+				request.setAttribute("docFun", docFun);
+				request.setAttribute("lsEspm", _metodos.buscaEspecialidade());
+				request.setAttribute("lsFuncao", _metodos.buscaFuncao());
+				request.setAttribute("lsGenero", _metodos.buscaGeneros());
+				request.setAttribute("lsGrupos", _grupo.getGrupoPrivilegios());
+				request.setAttribute("lsEstadoC", _metodos.buscaEstadoCivil());
+				
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=editdoc");
 				saida.forward(request, response);
 			}
@@ -85,7 +96,31 @@ public class AdministracaoController extends HttpServlet {
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=profdoc");
 				saida.forward(request, response);
 			}
-			
+			// Catalogadores
+			if (tela != null && (tela.equals("catg"))) {
+				List<Funcionario> lsDoutores = _funcionarioDAO.listaCatalogadoresTodos();
+				request.setAttribute("lsDoutores", lsDoutores);
+				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=catg");
+				saida.forward(request, response);
+			}
+			if (tela != null && (tela.equals("editcatg"))) {
+				String coddoc = request.getParameter("codcatg");
+				Funcionario docFun = _funcionarioDAO.GetCatalogadorById(coddoc);
+				request.setAttribute("docFun", docFun);
+				request.setAttribute("lsGrupos", _grupo.getGrupoPrivilegios());
+				request.setAttribute("lsEstadoC", _metodos.buscaEstadoCivil());
+				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=editcatg");
+				saida.forward(request, response);
+			}
+			if (tela != null && (tela.equals("novocatg"))) {
+				//request.setAttribute("lsEspm", _metodos.buscaEspecialidade());
+				request.setAttribute("lsFuncao", _metodos.buscaFuncao());
+				request.setAttribute("lsGenero", _metodos.buscaGeneros());
+				request.setAttribute("lsGrupos", _grupo.getGrupoPrivilegios());
+				request.setAttribute("lsEstadoC", _metodos.buscaEstadoCivil());
+				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=novocatg");
+				saida.forward(request, response);
+			}
 			// Cadastro de Servicos - Consulta
 			if (tela != null && (tela.equals("lscons"))) {
 				request.setAttribute("lsServicos", _servicoDAO.BuscarServico());

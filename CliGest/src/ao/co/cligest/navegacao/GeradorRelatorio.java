@@ -106,18 +106,8 @@ public class GeradorRelatorio extends HttpServlet
 				 
 				 if(nomeRelat!=null && nomeRelat.equals("PacientesCadastrados"))
 				 {
-					/* List <Parente> lista = (List <Parente> ) ss.getAttribute("listaAgendado");
-					 if(!lista.isEmpty())
-					 {
-						 for (Parente paciente : lista) 
-						 {
-							System.out.println("P: "+paciente.getNome_parente());
-						}
-					 }
-					 String jrxml = getServletContext().getRealPath("/WEB-INF/relatorios/exemploLista.jrxml");
-					 gpdf.geraPdfComLista(jrxml, null, saida, lista);
-					 */
-					 
+					 param = new HashMap();
+					 gpdf = new GeradorDeRelatorios();
 					 param.put("logoImage", logoImage);
 					 String jrxml = getServletContext().getRealPath("/WEB-INF/relatorios/"+nomeRelat+".jrxml");
 					 gpdf.geraPdf(jrxml, param, saida);
@@ -327,15 +317,18 @@ public class GeradorRelatorio extends HttpServlet
 				 e.printStackTrace();
 			 }
 		 }
-			// rel confirmaï¿½ï¿½o de consulta
+			// rel confirmacao de consulta
 			 if(nomeRelat!=null && nomeRelat.equals("ConsultasConfirmadaA5")) 
 			 {
 				 try{
 					 if(nomeRelat!=null && nomeRelat.equals("ConsultasConfirmadaA5") && cod_param!=null && !cod_param.equals("")){
-						 param.put("idConsConfirmada", Integer.parseInt(cod_param));
+						 param = new HashMap();
+						 gpdf = new GeradorDeRelatorios();
+						 int idConsConfirmada = Integer.parseInt(cod_param);
+						 param.put("idConsConfirmada", idConsConfirmada);
 						 param.put("logoImage", logoImage);
 						 String jrxml = getServletContext().getRealPath("/WEB-INF/relatorios/"+nomeRelat+".jrxml");
-						  gpdf.geraPdf(jrxml, param, saida);
+						 gpdf.geraPdf(jrxml, param, saida);
 					 }
 				 }
 				 catch(Exception e){
@@ -3629,7 +3622,7 @@ if(nomeRelat!=null && nomeRelat.equals("PagamentoTesteQualidade"))
 				 
 				 }
 				 
-				 // Tela Nota Cobrança - Relatorio Resumido
+				 // Tela Nota Cobranï¿½a - Relatorio Resumido
 				 if(nomeRelat!=null && nomeRelat.equals("NotaCobrancaResumidaA4"))
 				 {
 					 try{
@@ -3648,7 +3641,7 @@ if(nomeRelat!=null && nomeRelat.equals("PagamentoTesteQualidade"))
 					 }
 				 }
 				 
-				// Tela Nota de Cobrança - Relatorio Detalhado
+				// Tela Nota de Cobranï¿½a - Relatorio Detalhado
 				 if(nomeRelat!=null && nomeRelat.equals("NotaCobrancaDetalhadaA4"))
 				 {
 					 try{
@@ -3686,7 +3679,7 @@ if(nomeRelat!=null && nomeRelat.equals("PagamentoTesteQualidade"))
 					 }
 				 }
 				 
-				// Tela Nota de Cobrança - Produtos
+				// Tela Nota de Cobranï¿½a - Produtos
 				 if(nomeRelat!=null && nomeRelat.equals("NotaCobrancaProdutoA4"))
 				 {
 					 try{
@@ -3724,7 +3717,7 @@ if(nomeRelat!=null && nomeRelat.equals("PagamentoTesteQualidade"))
 					 }
 				 }
 				 
-				// Tela Nota de Cobrança Paga - Produtos
+				// Tela Nota de Cobranï¿½a Paga - Produtos
 				 if(nomeRelat!=null && nomeRelat.equals("NotaCobrancaPagaProdutoA4"))
 				 {
 					 try{
@@ -3896,7 +3889,7 @@ if(nomeRelat!=null && nomeRelat.equals("PagamentoTesteQualidade"))
 				      }
 				     }
 				  
-				// Pacientes Com Exames Requisitados pelo Médico Modal
+				// Pacientes Com Exames Requisitados pelo Mï¿½dico Modal
 				     if(nomeRelat!=null && nomeRelat.equals("ListaPacientesExamesRequisitadosMedicoModalA4"))
 				     {
 				      try{
@@ -3956,13 +3949,13 @@ if(nomeRelat!=null && nomeRelat.equals("PagamentoTesteQualidade"))
 								 }
 								 
 
-								//  Tela Plano - CriarServicosConsumíveisA4
-												 if(nomeRelat!=null && nomeRelat.equals("CriarServicosConsumíveisA4"))
+								//  Tela Plano - CriarServicosConsumï¿½veisA4
+												 if(nomeRelat!=null && nomeRelat.equals("CriarServicosConsumï¿½veisA4"))
 												 {
 													 try
 													 {
 														 
-														 if(nomeRelat!=null && nomeRelat.equals("CriarServicosConsumíveisA4"))
+														 if(nomeRelat!=null && nomeRelat.equals("CriarServicosConsumï¿½veisA4"))
 														 {
 															 param.put("logoImage", logoImage);
 															 param.put("usuario", usuario);
@@ -3976,7 +3969,7 @@ if(nomeRelat!=null && nomeRelat.equals("PagamentoTesteQualidade"))
 													 }
 												 }
 												 
-//		cussunga Relatório
+//		cussunga Relatï¿½rio
 		if(nomeRelat!=null && nomeRelat.equals("TesteRelatorio"))
 		{
 			try{									 

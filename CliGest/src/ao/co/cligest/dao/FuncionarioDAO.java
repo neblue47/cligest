@@ -18,6 +18,7 @@ import org.apache.commons.lang3.StringUtils;
 import ao.co.cligest.cripto.EncriptaDecriptaRSA;
 import ao.co.cligest.cripto.Seguranca;
 import ao.co.cligest.entidades.Funcionario;
+import ao.co.cligest.entidades.Paciente;
 import ao.co.cligest.entidades.Usuario;
 public class FuncionarioDAO 
 {
@@ -239,10 +240,10 @@ public class FuncionarioDAO
 				System.out.println("Erro finalizar: "+ef);
 			}
 		}
-			return "CLIDOC0"+ StringUtils.leftPad(Integer.toString((fun+1)), 6, "0") ;
+			return "DOC"+ StringUtils.leftPad(Integer.toString((fun+1)), 6, "0") ;
 	}
 	
-	public String getNumOutro()
+	public String getNumCAT()
 	{
 		 
 		int fun = 0;
@@ -266,7 +267,8 @@ public class FuncionarioDAO
 				System.out.println("Erro finalizar: "+ef);
 			}
 		}
-			return "CLIFUN0"+(fun+1);
+	
+		return "CAT"+ StringUtils.leftPad(Integer.toString((fun+1)), 6, "0") ;
 	}
 	public java.sql.Date data_registo()
 	{
@@ -1728,7 +1730,7 @@ public class FuncionarioDAO
 			ent.execute();
 			ent.close();
 			con.close();
-			System.out.println("Cadastro com sucesso...TBLUSUARIO SENHA: "+fun.getSenha()); 
+			System.out.println("Cadastro com sucesso...TBLUSUARIO SENHA"); 
 		} catch (SQLException e) {
 
 			e.printStackTrace();
@@ -1867,28 +1869,16 @@ public class FuncionarioDAO
 	public void up_cidadao (Funcionario fun)
 	{
 		
-		String sql = "UPDATE TBLCIDADAO SET nome=?," +"nome_meio=?," + "ultimo_nome=?," +
-				                           "data_nascimento=?," +"fk_estadocivil=?," +
-				                           "fk_genero=?," + "fk_pais=?," +
-				                             "fk_tipo_documento=?," +
-				                           "numero_documento=? " + 
-				                           "WHERE  fk_entidade=?";
+		String sql = "UPDATE TBLCIDADAO SET nome=?,"  +  " data_nascimento=?," +  " numero_documento=? " + " WHERE  fk_entidade=?";
 		try {
 			 
 			 //tblcidadao
-			con = Conexao.getConexao(); 
-			PreparedStatement cid = con.prepareStatement(sql);
-			 
-			 cid.setString(1, fun.getNome());
-			 cid.setString(2, fun.getNomem());
-			 cid.setString(3, fun.getApelido());
-			 cid.setDate(4, new Date (fun.getDataNasc().getTimeInMillis()));
-			 cid.setInt (5, fun.getEst_civil());
-			 cid.setInt(6, fun.getGenero());
-			 cid.setInt(7, fun.getPais());
-			 cid.setInt(8, fun.getTipo_doc());
-			 cid.setString(9, fun.getNum_doc()); 
-			 cid.setInt(10, fun.getId());
+			 con = Conexao.getConexao(); 
+			 PreparedStatement cid = con.prepareStatement(sql);			 
+			 cid.setString(1, fun.getNome()); 
+			 cid.setDate(2, new Date (fun.getDataNasc().getTimeInMillis())); 			 
+			 cid.setString(3, fun.getNum_doc()); 
+			 cid.setInt(4, fun.getId());
 			 cid.execute();
 			 cid.close();
 			 System.out.println("Alteracao efectuada com sucesso...TBLCIDADAO"); 
@@ -2021,18 +2011,14 @@ public class FuncionarioDAO
 	}
 	public void up_funcionario(Funcionario fun)
 	{
-		String sql = "UPDATE TBLFUNCIONARIO SET seguranca_social=?,nif=?,salario=?,fk_especialidade=?,fk_profissao=?,fk_funcao=?,data_registo=? WHERE fk_entidade=?";
+		String sql = "UPDATE TBLFUNCIONARIO SET nif=?,numero_ordem=?,fk_especialidade=? WHERE fk_entidade=?";
 		try {
 			con = Conexao.getConexao();
-			PreparedStatement ent = con.prepareStatement(sql);
-			ent.setString(1, fun.getNum_ss());
-			ent.setString(2, fun.getNif());
-			ent.setDouble(3, fun.getSalario());
-			ent.setInt   (4, fun.getEspecialidade());
-			ent.setInt   (5, fun.getProfissao());
-			ent.setInt   (6, fun.getFuncao());
-			ent.setDate  (7, data_registo());
-			ent.setInt   (8, fun.getId());
+			PreparedStatement ent = con.prepareStatement(sql); 
+			ent.setString(1, fun.getNif());
+			ent.setString(2, fun.getNumOrdem());
+			ent.setInt   (3, fun.getEspecialidade()); ;
+			ent.setInt   (4, fun.getId());
 			ent.execute();
 			ent.close();
 			System.out.println("ALTERACAO com sucesso...TBLFUNCIONARIO"); 
@@ -2427,7 +2413,104 @@ public class FuncionarioDAO
 		}
 		return lista;
 	}
-
+	public List<Funcionario> listaCatalogadoresTodos()
+	{
+		String sql = "SELECT * FROM vwfuncionarionaomedico order by nome";
+		List<Funcionario> lista = new ArrayList<Funcionario>();
+		try {
+			 con = Conexao.getConexao();
+			 PreparedStatement ps = con.prepareStatement(sql);
+			 ResultSet rs = ps.executeQuery();
+			 while(rs.next())
+			 {
+				 Funcionario f = new Funcionario();
+				 f.setFK_entidade(rs.getInt("FK_entidade"));
+				 f.setNome(rs.getString("nome"));
+				 f.setApelido(rs.getString("ultimo_nome"));
+				 f.setNomeEsp(rs.getString("especialidade"));
+				 f.setNomeFun(rs.getString("grupo"));
+				 f.setNum_fun(rs.getString("numero_funcionario"));
+				 f.setTelefone(rs.getLong("telefone"));
+				 lista.add(f);
+			 }
+			 
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return lista;
+	}
+	
+	public Funcionario GetDoutorById(String codDoc)
+	{
+		
+		String sql = "SELECT * FROM vwfuncionariomedico where FK_entidade = ?  ";
+		Funcionario perfil = new Funcionario();
+		try {
+			 con = Conexao.getConexao();
+			 PreparedStatement ps = con.prepareStatement(sql);
+			 ps.setString(1, codDoc);
+			 ResultSet rs = ps.executeQuery();
+			 if(rs.next())
+			 {
+				 	
+				 	perfil.setNome(rs.getString("nome").toUpperCase().trim());
+	        		perfil.setNomem(rs.getString("nome_meio").toUpperCase().trim());
+	        		perfil.setApelido(rs.getString("ultimo_nome").toUpperCase().trim());
+	        		perfil.setNum_fun(rs.getString("numero_funcionario"));
+	        		perfil.setNum_doc(rs.getString("nif")); 
+	        		perfil.setNomeProf(rs.getString("profissao")); 
+	        		perfil.setEditfone(rs.getLong("telefone"));
+	        		perfil.setTelefone(rs.getLong("telefone"));
+	        		perfil.setNumOrdem(rs.getString("numero_ordem")); 
+	        		perfil.setFK_entidade(rs.getInt("FK_entidade")); 
+	        		perfil.setEspecialidade(rs.getInt("FK_especialidade"));
+	        		perfil.setEndereco(rs.getString("endereco"));
+	        		Calendar data = Calendar.getInstance();
+	        		data.setTime(rs.getDate("data_nascimento"));
+	        		perfil.setDataNasc(data); 
+			 }
+			 
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return perfil;
+	}
+	public Funcionario GetCatalogadorById(String codId)
+	{
+		
+		String sql = "SELECT * FROM vwfuncionarionaomedico where FK_entidade = ?  ";
+		Funcionario perfil = new Funcionario();
+		try {
+			 con = Conexao.getConexao();
+			 PreparedStatement ps = con.prepareStatement(sql);
+			 ps.setString(1, codId);
+			 ResultSet rs = ps.executeQuery();
+			 if(rs.next())
+			 {
+				 	
+				 	perfil.setNome(rs.getString("nome").toUpperCase().trim());
+	        		perfil.setNomem(rs.getString("nome_meio").toUpperCase().trim());
+	        		perfil.setApelido(rs.getString("ultimo_nome").toUpperCase().trim());
+	        		perfil.setNum_fun(rs.getString("numero_funcionario"));
+	        		perfil.setNum_doc(rs.getString("nif")); 
+	        		perfil.setNomeProf(rs.getString("profissao")); 
+	        		perfil.setNomeFun(rs.getString("grupo"));
+	        		perfil.setEditfone(rs.getLong("telefone"));
+	        		perfil.setTelefone(rs.getLong("telefone"));
+	        		perfil.setNumOrdem(rs.getString("numero_ordem")); 
+	        		perfil.setFK_entidade(rs.getInt("FK_entidade")); 
+	        		perfil.setEspecialidade(rs.getInt("FK_especialidade"));
+	        		perfil.setEndereco(rs.getString("endereco"));
+	        		Calendar data = Calendar.getInstance();
+	        		data.setTime(rs.getDate("data_nascimento"));
+	        		perfil.setDataNasc(data); 
+			 }
+			 
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return perfil;
+	}
 	public void novoFuncionario(Funcionario fn) {
 		int id = getIdEntidade();
 		fn.setFK_entidade(id);
@@ -2446,7 +2529,17 @@ public class FuncionarioDAO
 		System.out.println("FEITO OK");
 	}
 	
- 
+	public void EditFuncionario(Funcionario fn) {
+		int id = fn.getFK_entidade();
+		fn.setFK_entidade(id);
+		fn.setId(id);  		 
+		up_cidadao(fn);
+		up_funcionario(fn);
+		up_fone(fn);
+		up_endereco(fn);   
+		
+		System.out.println("FEITO OK");
+	}
 	
 	 
 public void cidadao(Funcionario fun){
@@ -2457,7 +2550,7 @@ public void cidadao(Funcionario fun){
 	    try {
 			 
 			 //1-tblcidadao
-	    	con = Conexao.getConexao();
+	    	 con = Conexao.getConexao();
 			 PreparedStatement cid = con.prepareStatement(sql);
 			 cid.setInt(1, fun.getFK_entidade());
 			 cid.setString(2, fun.getNome());
@@ -2488,5 +2581,35 @@ public void cidadao(Funcionario fun){
 					}
 			}
 	}
+
+public void modificarcidadao(Funcionario pc) {
+
+	String sql = "UPDATE TBLCIDADAO SET nome=?," + "data_nascimento=?,"
+			+  " fk_genero=?," +  "numero_documento=? "
+			+ " WHERE  fk_entidade=?";
+	try {
+		con = Conexao.getConexao();
+		PreparedStatement cid = con.prepareStatement(sql);
+		cid.setString(1, pc.getNome()); 
+		cid.setDate(2, new Date(pc.getDataNasc().getTimeInMillis())); 
+		cid.setInt(3, pc.getGenero()); 
+		cid.setString(4, pc.getNum_doc());
+		cid.setInt(5, pc.getFK_entidade());
+		cid.execute();
+		cid.close();
+		System.out.println("Alteracao efectuada com sucesso...TBLCIDADAO");
+	} catch (SQLException e) {
+
+		e.printStackTrace();
+	} catch (Exception e) {
+		// TODO: handle exception
+	} finally {
+		try {
+			con.close();
+		} catch (SQLException ef) {
+			System.out.println("Erro finalizar: " + ef);
+		}
+	}
+}
 
 }

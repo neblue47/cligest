@@ -7,7 +7,7 @@ import ao.co.cligest.util.MetodosBuscas;
 	public class Conexao 
 	{
 		private static Connection conn;
-		private static String url  = "jdbc:mysql://localhost/gestclinicabd";
+		private static String url  = "jdbc:mysql://localhost/gestclinicasimple";
 		private static String user = "root";
 		private static String pass = "sistema47";
 		

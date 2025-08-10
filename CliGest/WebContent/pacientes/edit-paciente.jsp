@@ -21,31 +21,24 @@
                         <div class="col-md-12 col-sm-12">
                             <div class="card card-box">
                                 <div class="card-head">
-                                    <header>Dados do Paciente</header>
-                                      
+                                    <header>Dados do Paciente</header>                                     
 				                         
                                 </div>
                                 <div class="card-body" id="bar-parent">
-                                    <form action="PacienteEditController" id="form_sample_1" class="form-horizontal" method="post" enctype="multipart/form-data">
                                     
+                                    <form action="PacienteEditController" id="form_sample_1" class="form-horizontal" method="post" enctype="multipart/form-data">
                                         <div class="form-body">
                                         <div class="form-group row">
-                                                <label class="control-label col-md-3">Primeiro Nome
+                                                <label class="control-label col-md-3"> Nome do Paciente
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
                                                     <input type="text" name="primeiroNome" data-required="1" value="${pac.nome }" class="form-control input-height" /> </div>
                                             </div>
+                                             
                                             <div class="form-group row">
-                                                <label class="control-label col-md-3">Ultimo Nome
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input type="text" name="ultimoNome" data-required="1" value="${pac.apelido }" class="form-control input-height" /> </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Data de Nascimento
-                                                    <span class="required"> * </span>
+                                                <label class="control-label col-md-3"> 
+                                                    <span class="required"> * </span> Data de Nascimento
                                                 </label>
                                                 <div class="col-md-5">
                                                     <div class="input-group date form_date " data-date="" data-date-format="dd/MM/yyyy" data-link-field="dtp_input2" data-link-format="dd/MM/yyyy">
@@ -54,94 +47,50 @@
 	                                            </div>
                                             </div>
                                             <div class="form-group row">
-                                                <label class="control-label col-md-3">Genero
+                                                <label class="control-label col-md-3"> Genero
+                                                    <span class="required"> * </span>
+                                                </label>
+                                                <div class="col-md-5"> 
+                                                  <c:forEach items="${lsGenero }" var="at"> 
+                                                         <div class="  icheck-primary d-inline"  >
+									                        <input type="radio" value="${at.genero }"   name="genero" <c:if test="${pac.genero == at.genero}"> checked</c:if>     >
+									                        <label for="radioPrimary1" class="input-height"> ${at.nomgenero } </label>
+									                      </div>
+                                                  </c:forEach>
+							                    </div> 
+                                            </div>
+                                            <div class="form-group row">
+                                                <label class="control-label col-md-3">Nr. Documento 
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
-                                                    <select class="form-control input-height" name="genero" required="required">
-                                                        <option value="">Selecione...</option>
-                                                        <c:forEach items="${lsGenero }" var="at">
-                                                         <option value="${at.genero }" <c:if test="${pac.genero == at.genero}"> selected</c:if> >${at.nomgenero }</option>
-                                                        </c:forEach>
-                                                    </select>
+                                                    <input type="text" name="numDocumento" data-required="1" value="${pac.numero_doc }" placeholder="numero" class="form-control input-height" /> 
                                                 </div>
                                             </div>
                                             <div class="form-group row">
-                                                <label class="control-label col-md-3">Estado Civil 
+                                                <label class="control-label col-md-3">Telefone 
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
-                                                    <select class="form-control input-height" name="estadoCvl" required="required">
-                                                        <option value="">Selecione...</option>
-                                                        <c:forEach items="${lsEstadoC }" var="at">
-                                                         <option value="${at.est_civil }" <c:if test="${pac.nomeEC == at.nomeEC}"> selected</c:if> >${at.nomeEC }</option>
-                                                        </c:forEach>
-                                                    </select>
-                                                </div>
+                                                    <input name="contacto" type="text"  value="${pac.telefone }" placeholder="numero para contacto" class="form-control input-height" /> </div>
                                             </div>
+                                            <!-- Zona de Campos ocultos para reduzir inputs de cadastro de paciente -->
+                                            <input name="estadoCvl" value="1" type="hidden" /> 
+                                            <input name="gruposag" value="7" type="hidden" /> 
+                                            <input name="tpDocumento" value="4" type="hidden" /> 
+                                            <input name="email" value="test@test.com" type="hidden" />
+                                             
                                             
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Grupo Sanguineo
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <select class="form-control input-height" name="gruposag" required="required">
-                                                        <option value="0">Selecione...</option>
-                                                        <option value="1">A+</option>
-                                                        <option value="2">A-</option>
-                                                        <option value="3">B+</option>
-                                                        <option value="4">B-</option>
-                                                        <option value="5">AB+</option>
-                                                        <option value="6">AB-</option>
-                                                        <option value="7">O+</option>
-                                                        <option value="8">O-</option>	
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Tipo Documento
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <select class="form-control input-height" name="tpDocumento" required="required">
-                                                        <option value="">Selecione...</option>
-                                                        <c:forEach items="${lsDoc }" var="at">
-                                                         <option value="${at.tipo_doc }"   >${at.nomeDoc }</option>
-                                                        </c:forEach>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Numero
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input type="text" name="numDocumento" data-required="1" value="${pac.numero_doc }" class="form-control input-height" /> 
-                                                </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Contacto
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input name="contacto" type="text" value="${pac.telefone }" class="form-control input-height" /> </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Email
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <div class="input-group">
-                                                        <input type="text" class="form-control input-height" name="email" value="${pac.email }"> </div>
-                                                </div>
-                                            </div>
+                                             
                                              <div class="form-group row">
-                                                <label class="control-label col-md-3">Morada
+                                                <label class="control-label col-md-3">Morada 
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
-                                                    <textarea name="morada" placeholder="morada" class="form-control-textarea" rows="5" >${pac.endereco }</textarea>
+                                                    <textarea name="morada" placeholder="morada" class="form-control" rows="3" >${pac.endereco }</textarea>
                                                 </div>
                                             </div>
-                                            <input type="hidden"  name="pacId" value="${pac.FK_paciente }">
+                                             <input type="hidden"  name="pacId" value="${pac.FK_paciente }">
                                              <div class="form-group row">
                                                 <label class="control-label col-md-3"> Foto
                                                 </label>

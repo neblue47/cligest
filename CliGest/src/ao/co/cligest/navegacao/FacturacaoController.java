@@ -1,7 +1,7 @@
 package ao.co.cligest.navegacao;
 
 import java.io.IOException;
-import java.net.InetAddress;
+//import java.net.InetAddress;
 import java.sql.Connection;
 import java.sql.Date;
 import java.util.ArrayList;

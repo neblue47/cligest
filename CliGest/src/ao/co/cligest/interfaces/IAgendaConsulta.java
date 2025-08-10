@@ -16,6 +16,7 @@ public interface IAgendaConsulta {
 	Paciente listaConsultaPorId(int codcs);
 	List<Paciente> listaConsultaAgendadaResum();
 	List<Paciente> listaConsultaAgendada();
+	List<Paciente> listaConsultaAgendadaAtual();
 	List<Paciente> listaConsultaAgendada(String query);
 	List<Paciente> listaConsultaAgendada(AgendaConsultaFilter filter);
 	List<Paciente> listaConsultaConfirmada();
@@ -27,6 +28,7 @@ public interface IAgendaConsulta {
 	List<Paciente> listaPagoNaoTriado();
 	Triagem getSinais(String codc);
 	int getServicoConfirmadaPorId(int codcs);
+	boolean IsConfirmadaConsulta (int codcs);
 	List<Paciente> listaPacientesConsultados();
 	
 	

@@ -25,17 +25,16 @@
                                 </div>
                                 <div class="card-body" id="bar-parent">
                                     <form action="UtilizadorController" id="form_sample_1" class="form-horizontal" method="post" enctype="multipart/form-data">
-                                       <div >
                                         <div class="form-body">
                                         <div class="form-group row">
-                                                <label class="control-label col-md-3">Primeiro Nome
+                                                <label class="control-label col-md-3">Nome Completo
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
                                                     <input type="text" name="primeiroNome" data-required="1" placeholder="digite o primeiro nome" class="form-control input-height" /> </div>
                                             </div>
                                             <div class="form-group row">
-                                                <label class="control-label col-md-3">Ultimo Nome
+                                                <label class="control-label col-md-3">Login
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
@@ -64,27 +63,9 @@
                                                     </select>
                                                 </div>
                                             </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Estado Civil 
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <select class="form-control input-height" name="estadoCvl">
-                                                        <option value="">Selecione...</option>
-                                                        <c:forEach items="${lsEstadoC }" var="at">
-                                                         <option value="${at.est_civil }"  >${at.nomeEC }</option>
-                                                        </c:forEach>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">BI / Passaporte.
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input name="contacto" type="text" placeholder="numero do BI/PassaPorte" class="form-control input-height" /> </div>
-                                                </div>
-                                            </div>
+                                             
+                                             
+                                            
                                             <div class="form-group row">
                                                 <label class="control-label col-md-3">Grupo Privilegios
                                                     <span class="required"> * </span>
@@ -105,23 +86,6 @@
                                                 <div class="col-md-5">
                                                     <input name="contacto" type="text" placeholder="numero para contacto" class="form-control input-height" /> </div>
                                                </div>
-                                            
-                                             <div class="form-group row">
-                                                <label class="control-label col-md-3">Morada
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <textarea name="address" placeholder=" morada" class="form-control-textarea" rows="5" ></textarea>
-                                                </div>
-                                            </div>
-                                            
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Upload Foto
-                                                </label>
-                                                <div class="compose-editor">
-                                                  <input type="file" class="default" multiple>
-                                              </div>
-                                            </div>
                                              
 											<div class="form-actions">
                                             <div class="row">

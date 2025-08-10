@@ -136,7 +136,7 @@ public class AgendaController extends HttpServlet {
 					List<Funcionario> lsDoutores = _funcionarioDAO.listaDoutoreTodos();
 					List<Servico> lsConsultas = _servicoDAO.BuscarServicoConsulta();
 					
-					request.setAttribute("pac", pac);
+					request.setAttribute("pac", pac); 
 					request.setAttribute("lsDoutores", lsDoutores);
 					request.setAttribute("lsConsultas", lsConsultas);
 					saida = request.getRequestDispatcher("index.jsp?mods=ag&pag=novoagencon");
@@ -177,7 +177,7 @@ public class AgendaController extends HttpServlet {
 					} 
 					else 
 					{
-						lsPaciente = _agendaConsulta.listaConsultaAgendada();
+						lsPaciente = _agendaConsulta.listaConsultaAgendadaAtual();
 					}
 					request.setAttribute("lsConsultas", _servicoDAO.BuscarServicoConsulta());
 					request.setAttribute("lsPaciente", lsPaciente);

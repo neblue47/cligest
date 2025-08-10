@@ -25,22 +25,16 @@
                                 </div>
                                 <div class="card-body" id="bar-parent">
                                     <form action="DoutorController" id="form_sample_1" class="form-horizontal" method="post" enctype="multipart/form-data">
-                                       <div >
+                                       
                                         <div class="form-body">
                                         <div class="form-group row">
-                                                <label class="control-label col-md-3">Primeiro Nome
+                                                <label class="control-label col-md-3">Nome  
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
-                                                    <input type="text" name="primeiroNome" data-required="1" placeholder="digite o primeiro nome" class="form-control input-height" /> </div>
+                                                    <input type="text" name="primeiroNome" data-required="1" placeholder="digite o primeiro e ultimo nome" class="form-control input-height" /> </div>
                                             </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Ultimo Nome
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input type="text" name="ultimoNome" data-required="1" placeholder="digite o ultimo nome" class="form-control input-height" /> </div>
-                                            </div>
+                                             
                                             <div class="form-group row">
                                                 <label class="control-label col-md-3">Data de Nascimento
                                                     <span class="required"> * </span>
@@ -50,42 +44,18 @@
 		                                                <input name="dtNascido" class="form-control input-height" size="16" placeholder="data de nascimento" type="date" value="">&nbsp;
 	                                            	</div>
 	                                            </div>
-                                            </div>
+                                            </div>                                             
+                                            <input name="genero" value="0" type="hidden" /> 
+                                            <input name="estadoCvl" value="1" type="hidden" />                                              
                                             <div class="form-group row">
-                                                <label class="control-label col-md-3">Genero
+                                                <label class="control-label col-md-3">Nr. Documento
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
-                                                    <select class="form-control input-height" name="genero">
-                                                        <option value="">Selecione...</option>
-                                                        <c:forEach items="${lsGenero }" var="at">
-                                                         <option value="${at.genero }" >${at.nomgenero }</option>
-                                                        </c:forEach>
-                                                    </select>
+                                                    <input name="numDocumento" type="text" placeholder="numero do documento" class="form-control input-height" /> 
                                                 </div>
                                             </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">Estado Civil 
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <select class="form-control input-height" name="estadoCvl">
-                                                        <option value="">Selecione...</option>
-                                                        <c:forEach items="${lsEstadoC }" var="at">
-                                                         <option value="${at.est_civil }"  >${at.nomeEC }</option>
-                                                        </c:forEach>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label class="control-label col-md-3">BI / Passaporte.
-                                                    <span class="required"> * </span>
-                                                </label>
-                                                <div class="col-md-5">
-                                                    <input name="contacto" type="text" placeholder="numero do BI/PassaPorte" class="form-control input-height" /> 
-                                                </div>
-                                            </div>
-                                            </div>
+                                             
                                             <div class="form-group row">
                                                 <label class="control-label col-md-3">Especialidade
                                                     <span class="required"> * </span>
@@ -99,8 +69,16 @@
                                                     </select>
                                                 </div>
                                              </div>
+                                             <div class="form-group row">
+                                                <label class="control-label col-md-3">Nr. Ordem
+                                                    <span class="required"> * </span>
+                                                </label>
+                                                <div class="col-md-5">
+                                                    <input name="numOrdem" type="text" placeholder="numero do documento" class="form-control input-height" /> 
+                                                </div>
+                                            </div>
                                             <div class="form-group row">
-                                                <label class="control-label col-md-3">Contacto
+                                                <label class="control-label col-md-3">Telefone
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
@@ -124,12 +102,12 @@
                                                     <span class="required"> * </span>
                                                 </label>
                                                 <div class="col-md-5">
-                                                    <textarea name="address" placeholder=" morada" class="form-control-textarea" rows="5" ></textarea>
+                                                    <textarea name="address" placeholder=" morada" class="form-control" rows="3" ></textarea>
                                                 </div>
                                             </div>
                                             
                                             <div class="form-group row">
-                                                <label class="control-label col-md-3">Upload Foto
+                                                <label class="control-label col-md-3">Foto
                                                 </label>
                                                 <div class="compose-editor">
                                                   <input type="file" class="default" multiple>

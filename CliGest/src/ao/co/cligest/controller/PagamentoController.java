@@ -76,7 +76,7 @@ public class PagamentoController extends HttpServlet {
 					f.setFK_tipo_deservico(1);
 					f.setMaquina(maquina);
 					f.setTotal_factura(Double.parseDouble(mtPagar));
-					
+					f.setPreco(Double.parseDouble(mtPagar));
 					f.setFK_confirmacao_do_agendamento(pac.getFK_consulta_confirmada());
 					f.setFK_servico(pac.getFK_servico());
 					f.setTotais(Double.parseDouble(mtPagar));
@@ -110,7 +110,7 @@ public class PagamentoController extends HttpServlet {
 			 
 			c.setMontante_dabertura(0);
 			c.setMaquina_dabertuara(InetAddress.getLocalHost().getHostName());
-			c.setDescr_abertura_decaixa("Abertura de Caixa Para facturação!"); 
+			c.setDescr_abertura_decaixa("Abertura de Caixa Para facturaï¿½ï¿½o!"); 
 			int ultimoId = _pagamentos.getCaixaUtente(fun, c); 
 		  
 		 

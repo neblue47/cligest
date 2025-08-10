@@ -88,8 +88,7 @@
                                             <tr>
                                             	<th></th>
                                                 <th class="left"> Paciente </th>
-                                                <th class="center"> Data  </th>
-                                                <th class="center"> Hora  </th>
+                                                <th class="center"> Data  </th> 
                                                 <th class="center"> Contacto </th>
                                                 <th class="center"> Doutor </th>
                                                 <th class="center">Serviço</th>
@@ -113,7 +112,7 @@
 												</td>
 												<td>${pc.nome_paciente}</td>
 												<td class="center"><fmt:formatDate value="${pc.data_do_agendamento.time}" pattern="dd/MM/yyyy"/></td>
-												<td class="center">${pc.hora_daconfirmacao}</td>
+												 
 												<td class="center"> ${pc.telefonep} </td>
 												<td>${pc.nome_doutor}</td>
 												<td>${pc.servico}</td>

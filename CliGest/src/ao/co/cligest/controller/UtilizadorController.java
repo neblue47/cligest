@@ -94,10 +94,10 @@ public class UtilizadorController extends HttpServlet {
 						System.out.println("POS: "+a+" campo: "+fi.getFieldName());
 						a++;
 					}
-					String numFun  	= _funcionarioDAO.getNumOutro();
+					String numFun  	= _funcionarioDAO.getNumCAT();
 					fn.setNome(primeironome);
 					fn.setNomem("");
-					fn.setApelido(ultimonome);
+					fn.setApelido("");
 					fn.setDataNasc(ft.data(dtNascido));
 					fn.setGenero(genero);
 					fn.setEst_civil(estadocvl);

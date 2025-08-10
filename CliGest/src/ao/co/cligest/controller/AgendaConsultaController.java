@@ -1,6 +1,8 @@
 package ao.co.cligest.controller;
 
 import java.io.IOException;
+import java.time.LocalTime;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -45,19 +47,31 @@ public class AgendaConsultaController extends HttpServlet {
 			String codcs = request.getParameter("codcs");
 			int temp = Integer.parseInt(codcs);
 			int usuario = (int) ss.getAttribute("usuario");
+			boolean isNotConfirmado = _agendaConsultaDAO.IsConfirmadaConsulta(temp);
+			if(isNotConfirmado) {
 				Paciente pac = _agendaConsultaDAO.listaConsultaPorId(temp);
 				pac.setFK_funcionario(usuario);
 				_agendaConsultaDAO.confirmarConsulta(pac);
 				ss.setAttribute("msgOK", "msgOK");
+			}
+			else {
+				ss.setAttribute("msgJustOK", "msgJustOK");
+			}
 		}
 		if(acao!=null && acao.equals("cancel"))
 		{
 			String codcs = request.getParameter("codcs");
 			int temp = Integer.parseInt(codcs);
-			
+			boolean isConfirmado = _agendaConsultaDAO.IsConfirmadaConsulta(temp);
+			if(!isConfirmado) {
 				Paciente pac = _agendaConsultaDAO.listaConsultaPorId(temp);
 				_agendaConsultaDAO.confirmarConsulta(pac);
-				ss.setAttribute("msgOK", "msgOK");
+				ss.setAttribute("msgOK", "msgOK"); 
+			}
+			else {
+				ss.setAttribute("msgJustOK", "msgJustOK");
+			}
+				
 		}
 		if(acao!=null && acao.equals("finalizar")){
 			String codp = request.getParameter("pacInt");
@@ -90,9 +104,9 @@ public class AgendaConsultaController extends HttpServlet {
 		String pac = request.getParameter("pac");
 		String doutor = request.getParameter("doutor");
 		String dtConsulta = ft.dataToPadrao(request.getParameter("dtConsulta"));
-		String number = request.getParameter("number");
+		String number = request.getParameter("pacFone");
 		String servico = request.getParameter("servico");
-		String hrConsulta = request.getParameter("hrConsulta");
+		String hrConsulta = ft.getHoraMais30Minutos();
 		String usuario = request.getParameter("usuario");
 		String encaminho = "";
 		try {

@@ -277,6 +277,53 @@ public int inserirmarcacao(Paciente mc){
 			return lista;
 		}
 		@Override
+		public List<Paciente> listaConsultaAgendadaAtual() { 
+			String sql = "SELECT * FROM vwlistaConsultaAgendada where 1 = 1 and data_do_agendamento >= curdate() order by id_consulta_marcada desc LIMIT 100  ";
+			List<Paciente> lista = new ArrayList<>();
+			
+			try {
+				 con = Conexao.getConexao();
+				 PreparedStatement ps = con.prepareStatement(sql);
+				 ResultSet rs = ps.executeQuery();
+				 while(rs.next())
+				 {
+					 Paciente p = new Paciente();
+					 p.setNome_paciente(rs.getString("NomePaciente"));
+					 p.setNome_doutor(rs.getString("NomeDoutor"));
+					 p.setServico(rs.getString("servico"));
+					 p.setTelefonep(rs.getLong("contacto"));
+					 p.setFK_consulta_marcada(rs.getInt("id_consulta_marcada"));
+					 p.setHora_daconfirmacao(rs.getString("hora_do_agendamento"));
+					 Calendar data = Calendar.getInstance();
+					 data.setTime(rs.getDate("data_do_agendamento"));
+					 p.setData_do_agendamento(data);
+					 p.setFK_servico(rs.getInt("FK_servico"));
+					 p.setPac_idade(rs.getInt("idade"));
+					 p.setFK_paciente(rs.getInt("FK_paciente"));
+					 p.setFK_doutor(rs.getInt("FK_doutor"));
+					 confirmado = consultaConfirmada(rs.getInt("id_consulta_marcada"));
+					 p.setConfirmado(confirmado);
+					 p.setFK_consulta_confirmada(confirmado);
+					 lista.add(p);
+				 }
+				 if(ps != null){
+						ps.close();
+					}
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+			finally {			
+				 
+				try {
+					con.close();
+				} catch (SQLException e) {
+					e.printStackTrace();
+				} 
+			}
+			 			
+			return lista;
+		}
+		@Override
 		public List<Paciente> listaConsultaConfirmada() {
 			String sql = "SELECT * FROM vwlistaConsultaAgendada vw "
 					+ " join tblconsultaconfirmada cf on vw.id_consulta_marcada = cf.FK_consulta_marcada"
@@ -733,7 +780,28 @@ public int inserirmarcacao(Paciente mc){
 			}
 			return pac;
 		}
-		
+		public boolean IsConfirmadaConsulta (int codcs) {
+			int ultimoId = 0;
+			String sql = "SELECT * FROM tblconsultaconfirmada WHERE FK_consulta_marcada = ?";
+			try {
+				 con = Conexao.getConexao();
+				 PreparedStatement ps = con.prepareStatement(sql);
+				 ps.setInt(1, codcs);
+				 ResultSet rs = ps.executeQuery();
+				 if(rs.next())
+					 ultimoId = rs.getInt("id_consulta_confirmada");
+			} catch (Exception e) {
+				e.printStackTrace();
+			}finally {			
+				 
+				try {
+					con.close();
+				} catch (SQLException e) {
+					e.printStackTrace();
+				} 
+			}
+			return ultimoId == 0; 
+		}
 		private int consultaConfirmada(int codcs)
 		{
 			int ultimoId = 0;

@@ -79,7 +79,7 @@ public class GrupoDAO
 	public List<Grupos> getGrupoPrivilegios ()
 	{
 		List <Grupos> lista = new ArrayList<Grupos>();
-		String sql = "SELECT * FROM TBLGRUPO";
+		String sql = "SELECT * FROM TBLGRUPO WHERE id_grupo != 1";
 		try {
 			con = Conexao.getConexao();
 			 PreparedStatement preparador = con.prepareStatement(sql);

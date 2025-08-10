@@ -41,20 +41,20 @@
 					                                    <table class="table display" id="example1" style="width:100%;" data-page-length="5" data-page-list = "false">
 					                                        <thead>
 					                                            <tr>
-					                                                <th class="center"> Numero </th>
+					                                                <th class="left"> Numero </th>
 					                                                <th class="left"  > Nome </th>
 					                                                <th class="left"  > Utilizador </th>
-					                                                <th class="center"> Grupo </th>
+					                                                <th class="left"> Area / Grupo </th>
 					                                                <th class="center"> Opções </th>
 					                                            </tr>
 					                                        </thead>
 					                                        <tbody>
 					                                        <c:forEach items="${lsUsers}" var="at">
 																<tr class="odd gradeX">
-																	<td class="center">${at.num_fun }</td>
+																	<td class="left">${at.num_fun }</td>
 																	<td>${at.nome } ${at.apelido }</td>
 																	<td class="left">${at.nome_us }</td>
-																	<td class="center">${at.nomgrupo }</td>
+																	<td class="left">${at.nomgrupo }</td>
 																	 
 																	<td class="center">
 																		<a href="navegacao?mods=ad&pag=editusers" class="btn btn-primary btn-xs">

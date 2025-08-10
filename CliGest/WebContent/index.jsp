@@ -9,7 +9,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta name="description" content="Responsive Admin Template" />
     <meta name="author" content="RedstarHospital" />
-    <title>CLIN-GEST | Sistema Integrado de Gestao Clinicas</title>
+    <title>CLINGEST | Sistema Integrado de Gestao de Saúde</title>
     <!-- google font -->
 <!--     <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" /> -->
 	<!-- icons -->
@@ -44,7 +44,7 @@
                 <div class="page-logo">
                     <a href="navegacao?mods=ng">
                     <span class="logo-icon fa fa-stethoscope fa-rotate-45"></span>
-                    <span class="logo-default" > CLIN-GEST </span> </a>
+                    <span class="logo-default" > CLINGEST </span> </a>
                 </div>
                 <!-- logo end -->
 				<ul class="nav navbar-nav navbar-left in">
@@ -110,6 +110,17 @@
             </c:if>
             <c:if test="${param.mods eq 'ad' && param.pag eq 'editdoc'}">
             	<jsp:include page="adm-sistema/doutor/edit-doutor.jsp" />
+            </c:if>
+            
+            <!-- CATALOGADORES -->
+            <c:if test="${param.mods eq 'ad' && param.pag eq 'catg'}">
+            	<jsp:include page="adm-sistema/catalogador/all-catalogador.jsp" />
+            </c:if>
+            <c:if test="${param.mods eq 'ad' && param.pag eq 'novocatg'}">
+            	<jsp:include page="adm-sistema/catalogador/new-catalogador.jsp" />
+            </c:if>
+            <c:if test="${param.mods eq 'ad' && param.pag eq 'editcatg'}">
+            	<jsp:include page="adm-sistema/catalogador/edit-catalogador.jsp" />
             </c:if>
             
             <c:if test="${param.mods eq 'ad' && param.pag eq 'users'}">

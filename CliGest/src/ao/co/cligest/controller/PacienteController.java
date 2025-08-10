@@ -75,21 +75,24 @@ public class PacienteController extends HttpServlet {
 				{
 					// Pegar os Dados no formulario que estejam no Input[text]
 					int a = 0;
-					String primeironome = itm.get(0).getString("UTF-8");
-					String ultimonome   = itm.get(1).getString("UTF-8");
-					String dtNascido	= ft.dataToPadrao(itm.get(2).getString("UTF-8"));
-					int genero 			= Integer.parseInt(itm.get(3).getString("UTF-8"));
-					int estadocvl 		= Integer.parseInt(itm.get(4).getString("UTF-8"));
-					int gruposg 		= Integer.parseInt(itm.get(5).getString("UTF-8"));
-					int tpdocum 		= Integer.parseInt(itm.get(6).getString("UTF-8"));
-					String numdocum 	= itm.get(7).getString("UTF-8");
-					long contacto 		= Long.parseLong(itm.get(8).getString("UTF-8"));
-					String email 		= itm.get(9).getString("UTF-8");
-					String morada 		= itm.get(10).getString("UTF-8");
-					arquivo 			= ft.novoGUID();
+					String primeironome = itm.get(0).getString("UTF-8"); 
+					String dtNascido	= ft.dataToPadrao(itm.get(1).getString("UTF-8"));
+					int genero 			= Integer.parseInt(itm.get(2).getString("UTF-8"));
+					String numdocum 	= itm.get(3).getString("UTF-8");
+					long contacto 		= Long.parseLong(itm.get(4).getString("UTF-8"));
+
+					int estadocvl 		= Integer.parseInt(itm.get(5).getString("UTF-8"));
+					int gruposg 		= Integer.parseInt(itm.get(6).getString("UTF-8"));
+					int tpdocum 		= Integer.parseInt(itm.get(7).getString("UTF-8"));
+					String email 		= itm.get(8).getString("UTF-8");
+
+					String morada 		= itm.get(9).getString("UTF-8");
+					
+					arquivo 			= ft.novoGUID(); 
+					
 					p.setNome(primeironome);
 					p.setNomem("");
-					p.setApelido(ultimonome);
+					p.setApelido("");
 					p.setDataNasc(ft.data(dtNascido));
 					p.setGenero(genero);
 					p.setEst_civil(estadocvl);

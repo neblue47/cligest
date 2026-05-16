@@ -31,7 +31,7 @@
 		                                <span class="arrow"></span>
 		                            	</a>
 			                             <ul class="sub-menu">
-											   <li class="nav-item  ">
+											   <li class="nav-item ${admings_acc} ">
 				                                    <a href="#" class="nav-link nav-toggle"> <span class="title">Acessos</span></a>
 													 <ul class="sub-menu">
 														<li class="nav-item  ">
@@ -45,7 +45,7 @@
 			                                  		    </li>
 													</ul>
 				                                </li>
-			                                  <li class="nav-item  ">
+			                                  <li class="nav-item  ${admings_cad}">
 				                                    <a href="#" class="nav-link nav-toggle"> <span class="title">Cadastros Basicos</span></a>
 													 <ul class="sub-menu">
 														<li class="nav-item  "> 

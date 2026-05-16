@@ -42,10 +42,17 @@ public class AjaxAgendaController extends HttpServlet {
 		StringBuilder sb = new StringBuilder();
 		String modulo = request.getParameter("modulo");
 		String grupo = request.getParameter("grupo");
+		String modal = request.getParameter("modal");
 		if(modulo!=null){
 			List<Grupos> funcionalidades = _GrupoDAO.getFuncionalidadesTela(Integer.parseInt(modulo), Integer.parseInt(grupo));
 			 for(Grupos g : funcionalidades){
 				 sb.append(g.getId_tela()+"|"+g.getTela()+"|"+g.getDescricao()+";");
+			 }
+		}
+		if(modal!=null) {
+			List<Grupos> funcionalidades = _GrupoDAO.ListFuncionalidadeGrupo(Integer.parseInt(grupo));
+			 for(Grupos g : funcionalidades){
+				 sb.append(g.getModulo()+"|"+g.getTela()+"|"+g.getNomgrupo()+";");
 			 }
 		}
 		response.setContentType("text/plain");  

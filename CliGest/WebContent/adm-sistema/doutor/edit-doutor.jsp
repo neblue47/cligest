@@ -6,14 +6,14 @@
                     <div class="page-bar">
                         <div class="page-title-breadcrumb">
                             <div class=" pull-left">
-                                <div class="page-title">Editar Dados do Doutor</div>
+                                <div class="page-title">Editor  de Dados</div>
                             </div>
                             <ol class="breadcrumb page-breadcrumb pull-right">
                                 <li><i class="fa fa-home"></i>&nbsp;<a class="parent-item" href="">Home</a>&nbsp;<i class="fa fa-angle-right"></i>
                                 </li>
                                 <li><a class="parent-item" href="">Doutores</a>&nbsp;<i class="fa fa-angle-right"></i>
                                 </li>
-                                <li class="active">Editar Doutor</li>
+                                <li class="active">Editar</li>
                             </ol>
                         </div>
                     </div>

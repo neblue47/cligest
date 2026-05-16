@@ -276,7 +276,7 @@
         <!-- end page container -->
         <!-- start footer -->
         <div class="page-footer">
-            <div class="page-footer-inner"> 2025 &copy; Sistema Integrado de Gestão de Saúde
+            <div class="page-footer-inner"> 2026 &copy; Sistema Integrado de Gestão de Saúde
             </div>
             <div class="scroll-to-top">
                 <i class="icon-arrow-up"></i>

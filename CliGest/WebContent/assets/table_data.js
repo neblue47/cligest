@@ -12,9 +12,16 @@ $(document).ready(function() {
          
     } );
     
+    var table11 =  $('#example11').DataTable( {
+         
+         "scrollY": "200px",
+        "paging": true
+    } );
+    
     var table = $('#example2').DataTable( {
         "scrollY": "200px",
-        "paging": false
+        "paging": true,
+        "search": false,
     } );
  
     $('a.toggle-vis').on( 'click', function (e) {

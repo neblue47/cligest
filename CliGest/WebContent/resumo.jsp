@@ -87,12 +87,12 @@
 						      </div>
 						</div>
 					<!-- end widget -->
-                     <!-- chart start -->
+                     <!-- chart start 
                     <div class="row">
-                        <div class="col-md-8">
+                        <div class="col-md-6">
                             <div class="card card-box">
                                 <div class="card-head">
-                                    <header>HOSPITAL SURVEY</header>
+                                    <header>INTERNAMENTOS</header>
                                     <div class="tools">
                                         <a class="fa fa-repeat btn-color box-refresh" href="javascript:;"></a>
 										<a class="t-collapse btn-color fa fa-chevron-down" href="javascript:;"></a>
@@ -109,7 +109,7 @@
                          <div class="col-md-4">
                             <div class="card card-box">
                                 <div class="card-head">
-                                    <header>HOSPITAL SURVEY</header>
+                                    <header>INTERNAMENTOS</header>
                                     <div class="tools">
                                         <a class="fa fa-repeat btn-color box-refresh" href="javascript:;"></a>
 										<a class="t-collapse btn-color fa fa-chevron-down" href="javascript:;"></a>
@@ -177,7 +177,7 @@
                                                 <td class="center"> ${md.hora_daconfirmacao} </td>
                                                 <td class="center">
                                                     <div class="btn-group">
-                                                        <button class="btn btn-xs btn-info dropdown-toggle no-margin" type="button" data-toggle="dropdown" aria-expanded="false"> Actions
+                                                        <button class="btn btn-xs btn-info dropdown-toggle no-margin" type="button" data-toggle="dropdown" aria-expanded="false"> Opções
                                                             <i class="fa fa-angle-down"></i>
                                                         </button>
                                                         <ul class="dropdown-menu" role="menu">

@@ -123,15 +123,18 @@ public class AdministracaoController extends HttpServlet {
 			}
 			// Cadastro de Servicos - Consulta
 			if (tela != null && (tela.equals("lscons"))) {
+				request.setAttribute("admings_cad", "start active open");
 				request.setAttribute("lsServicos", _servicoDAO.BuscarServico());
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=lscons");
 				saida.forward(request, response);
 			}
 			if (tela != null && (tela.equals("novocons"))) {
+				request.setAttribute("admings_cad", "start active open");
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=novocons");
 				saida.forward(request, response);
 			}
 			if (tela != null && (tela.equals("editcons"))) {
+				request.setAttribute("admings_cad", "start active open");
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=editcons");
 				saida.forward(request, response);
 			}
@@ -165,29 +168,35 @@ public class AdministracaoController extends HttpServlet {
 			
 			// Cadastro de Grupos de Privilegios - Acessos
 			if (tela != null && (tela.equals("usersgrp"))) {
+				request.setAttribute("admings_acc", "start active open");
 				request.setAttribute("lsGrupos", _grupo.getGrupoPrivilegios());
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=usersgrp");
 				saida.forward(request, response);
 			}
 			if (tela != null && (tela.equals("novousersgrp"))) {
+				request.setAttribute("admings_acc", "start active open");
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=novousersgrp");
 				saida.forward(request, response);
 			}
 			if (tela != null && (tela.equals("editusersgrp"))) {
+				request.setAttribute("admings_acc", "start active open");
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=editusersgrp");
 				saida.forward(request, response);
 			}
 			if (tela != null && (tela.equals("users"))) {
+				request.setAttribute("admings_acc", "start active open");
 				request.setAttribute("lsUsers", _funcionarioDAO.buscaUsuario());
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=users");
 				saida.forward(request, response);
 			}
 			if (tela != null && (tela.equals("novousers"))) {
+				request.setAttribute("admings_acc", "start active open");
 				request.setAttribute("lsGrupos", _grupo.getGrupoPrivilegios());
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=novousers");
 				saida.forward(request, response);
 			}
 			if (tela != null && (tela.equals("editusers"))) {
+				request.setAttribute("admings_acc", "start active open");
 				saida = request.getRequestDispatcher("index.jsp?mods=ad&pag=editusers");
 				saida.forward(request, response);
 			}

@@ -253,6 +253,46 @@ public class GrupoDAO
 		
 		return lista;
 	}
+	
+	public List<Grupos> ListFuncionalidadeGrupo(int fk_grupo)
+	{
+		List <Grupos> lista = new ArrayList<Grupos>();
+		String sql = "SELECT * FROM vwprivilegios where fk_grupo like ?";
+		try {
+			con = Conexao.getConexao();
+			 PreparedStatement ent = con.prepareStatement(sql); 
+			 ent.setInt(1, fk_grupo);
+			 ResultSet rs = ent.executeQuery();
+			 while(rs.next()){
+				 Grupos gr = new Grupos();
+				 gr.setNomgrupo(rs.getString("grupo"));
+				 gr.setModulo(rs.getString("modulo"));
+				 gr.setTela(rs.getString("tela"));
+				 gr.setFk_telas(rs.getInt("fk_tela"));
+				 gr.setFk_grupo(fk_grupo);
+				 lista.add(gr);
+			 }
+		 	
+			 ent.close();
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		finally{
+			try{
+				con.close();
+			}
+			catch(SQLException ef){
+				System.out.println("Erro finalizar: "+ef);
+			}
+		}
+		
+		return lista;
+	}
 	public List<Grupos> buscaPrivilegios()
 	{
 		List <Grupos> lista = new ArrayList<Grupos>();

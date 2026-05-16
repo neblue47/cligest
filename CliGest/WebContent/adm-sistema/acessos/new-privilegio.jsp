@@ -61,7 +61,7 @@
 					                                        <thead>
 					                                            <tr>
 					                                                <th class="center"> Funcionalidade </th>
-					                                                <th class="center"> Descrição </th>
+					                                                 
 					                                                <th class="center"> Opção </th>
 					                                            </tr>
 					                                         </thead>
@@ -107,7 +107,7 @@
 							$("#examsTable tbody")
 							    .append("<tr>"+
 		                                    "<td class='center'><div>"+pegados[i].split("|")[1]+"</div></td> "+
-		                                    "<td class='center'><div>"+pegados[i].split("|")[2]+"</div></td> "+
+		                                    
 		                                    "<td class='center' align='center'><div><input type='checkbox' name='id_tela' value='"+pegados[i].split("|")[0]+"'/> </div></td>"+
 		                                 "</tr>");
 						}
@@ -117,5 +117,6 @@
 			});		
 		})
 	});
+ 
  
  </script>

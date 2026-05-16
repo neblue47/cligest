@@ -16,6 +16,10 @@ $(document).ready(function() {
         "paging": false
     } );
  
+ 	var table11 =  $('#example11').DataTable( {
+        "scrollY": "200px",
+        "paging": true
+    } );
     $('a.toggle-vis').on( 'click', function (e) {
         e.preventDefault();
  
